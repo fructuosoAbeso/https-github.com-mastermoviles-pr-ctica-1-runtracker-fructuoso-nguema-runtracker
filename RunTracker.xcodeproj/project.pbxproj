@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C971099C2F45E84F006A6E59 /* TrackingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C971099B2F45E84F006A6E59 /* TrackingManager.swift */; };
+		C97109A22F45EECF006A6E59 /* Entreno.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97109A12F45EECF006A6E59 /* Entreno.swift */; };
+		C97109A72F466888006A6E59 /* DetalleEntrenoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97109A62F466888006A6E59 /* DetalleEntrenoView.swift */; };
+		C97109A92F466CB2006A6E59 /* WatchConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97109A82F466CB2006A6E59 /* WatchConnector.swift */; };
 		C9FF2B222F44C0C6002A7283 /* RunTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9FF2B212F44C0C6002A7283 /* RunTrackerApp.swift */; };
 		C9FF2B242F44C0C6002A7283 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9FF2B232F44C0C6002A7283 /* ContentView.swift */; };
 		C9FF2B262F44C0C9002A7283 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C9FF2B252F44C0C9002A7283 /* Assets.xcassets */; };
@@ -18,6 +22,11 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		C971099B2F45E84F006A6E59 /* TrackingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingManager.swift; sourceTree = "<group>"; };
+		C97109A12F45EECF006A6E59 /* Entreno.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entreno.swift; sourceTree = "<group>"; };
+		C97109A52F4613A4006A6E59 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C97109A62F466888006A6E59 /* DetalleEntrenoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetalleEntrenoView.swift; sourceTree = "<group>"; };
+		C97109A82F466CB2006A6E59 /* WatchConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConnector.swift; sourceTree = "<group>"; };
 		C9FF2B1E2F44C0C6002A7283 /* RunTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RunTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C9FF2B212F44C0C6002A7283 /* RunTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunTrackerApp.swift; sourceTree = "<group>"; };
 		C9FF2B232F44C0C6002A7283 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -40,6 +49,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C971099D2F45EB34006A6E59 /* modelo */ = {
+			isa = PBXGroup;
+			children = (
+				C97109A12F45EECF006A6E59 /* Entreno.swift */,
+			);
+			path = modelo;
+			sourceTree = "<group>";
+		};
+		C971099E2F45EB6E006A6E59 /* manager */ = {
+			isa = PBXGroup;
+			children = (
+				C971099B2F45E84F006A6E59 /* TrackingManager.swift */,
+				C97109A82F466CB2006A6E59 /* WatchConnector.swift */,
+			);
+			path = manager;
+			sourceTree = "<group>";
+		};
 		C9FF2B152F44C0C5002A7283 = {
 			isa = PBXGroup;
 			children = (
@@ -59,6 +85,9 @@
 		C9FF2B202F44C0C6002A7283 /* RunTracker */ = {
 			isa = PBXGroup;
 			children = (
+				C97109A52F4613A4006A6E59 /* Info.plist */,
+				C971099E2F45EB6E006A6E59 /* manager */,
+				C971099D2F45EB34006A6E59 /* modelo */,
 				C9FF2B212F44C0C6002A7283 /* RunTrackerApp.swift */,
 				C9FF2B232F44C0C6002A7283 /* ContentView.swift */,
 				C9FF2B252F44C0C9002A7283 /* Assets.xcassets */,
@@ -67,6 +96,7 @@
 				C9FF2B312F44CC21002A7283 /* HistorialView.swift */,
 				C9FF2B332F44CC4E002A7283 /* PerfilView.swift */,
 				C9FF2B352F44CC69002A7283 /* OpcionesView.swift */,
+				C97109A62F466888006A6E59 /* DetalleEntrenoView.swift */,
 			);
 			path = RunTracker;
 			sourceTree = "<group>";
@@ -150,11 +180,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				C9FF2B322F44CC21002A7283 /* HistorialView.swift in Sources */,
+				C97109A92F466CB2006A6E59 /* WatchConnector.swift in Sources */,
 				C9FF2B302F44CB9D002A7283 /* EntrenoView.swift in Sources */,
+				C971099C2F45E84F006A6E59 /* TrackingManager.swift in Sources */,
 				C9FF2B362F44CC69002A7283 /* OpcionesView.swift in Sources */,
 				C9FF2B342F44CC4E002A7283 /* PerfilView.swift in Sources */,
 				C9FF2B242F44C0C6002A7283 /* ContentView.swift in Sources */,
+				C97109A72F466888006A6E59 /* DetalleEntrenoView.swift in Sources */,
 				C9FF2B222F44C0C6002A7283 /* RunTrackerApp.swift in Sources */,
+				C97109A22F45EECF006A6E59 /* Entreno.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -290,6 +324,9 @@
 				DEVELOPMENT_ASSET_PATHS = "\"RunTracker/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RunTracker/Info.plist;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "To Track the user's Locations";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "To track Locations";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -318,6 +355,9 @@
 				DEVELOPMENT_ASSET_PATHS = "\"RunTracker/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RunTracker/Info.plist;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "To Track the user's Locations";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "To track Locations";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

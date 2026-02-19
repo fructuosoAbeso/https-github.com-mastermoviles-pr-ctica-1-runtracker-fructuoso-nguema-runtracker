@@ -1,23 +1,61 @@
-
 import SwiftUI
 
 struct OpcionesView: View {
     @State private var autoPause = false
     @State private var gpsPrecision = "Óptima"
-    let precisiones = ["Baja", "Media", "Óptima"]
-
+    @State private var mostrarAlerta = false
+    let precisiones = ["Baja","Media","Óptima"]
+    
     var body: some View {
-        List {
-            Section(header: Text("GPS")) {
-                Picker("Precisión", selection: $gpsPrecision) {
-                    ForEach(precisiones, id: \.self) { Text($0) }
+        NavigationView {
+            Form {
+                Section(header: Text("GPS"), footer: Text("La precisión óptima consume más batería pero es necesaria para Elche y zonas urbanas.")) {
+                    Picker("Precisión", selection: $gpsPrecision) {
+                        ForEach(precisiones, id: \.self) { Text($0) }
+                    }.pickerStyle(SegmentedPickerStyle())
+                }
+                
+                Section(header: Text("Sensores")) {
+                    Toggle(isOn: $autoPause) {
+                        Label("Auto-pausa", systemImage: "pause.circle.fill")
+                    }
+                }
+                
+                Section {
+                    Button(action: {
+                        guardarOpciones()
+                        mostrarAlerta = true
+                    }) {
+                        Text("Guardar Ajustes")
+                            .bold()
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color.blue)
+                            .foregroundColor(.white)
+                            .cornerRadius(12)
+                    }
                 }
             }
-            
-            Section(header: Text("Sensores")) {
-                Toggle("Auto-pausa", isOn: $autoPause)
+            .navigationTitle("Ajustes")
+            .onAppear(perform: cargarOpciones)
+            .alert("Ajustes Guardados", isPresented: $mostrarAlerta) {
+                Button("Entendido", role: .cancel) { }
             }
         }
-        .navigationTitle("Ajustes")
+    }
+}
+
+extension OpcionesView {
+    func guardarOpciones() {
+        UserDefaults.standard.set(autoPause, forKey: "opciones_autoPause")
+        UserDefaults.standard.set(gpsPrecision, forKey: "opciones_gpsPrecision")
+        
+        // Notificamos al sistema que los ajustes han cambiado
+        NotificationCenter.default.post(name: NSNotification.Name("AjustesCambiados"), object: nil)
+    }
+    
+    func cargarOpciones() {
+        autoPause = UserDefaults.standard.bool(forKey: "opciones_autoPause")
+        gpsPrecision = UserDefaults.standard.string(forKey: "opciones_gpsPrecision") ?? "Óptima"
     }
 }
